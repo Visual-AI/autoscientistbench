@@ -46,7 +46,7 @@ const MODEL_GRADIENTS = {
   seed21turbo: ['#0891b2', '#22d3ee'],
   qwen36935: ['#7c3aed', '#c4b5fd'],
   qwen359b: ['#64748b', '#cbd5e1'],
-  glm53flash: ['#4269cf', '#7c9cf0'],
+  glm53flash: ['#3859ff', '#7d93ff'],
 };
 
 const MODEL_EFFORT_FALLBACK = {
@@ -71,7 +71,7 @@ const PROVIDER_SWATCHES = {
   DeepSeek: '#0284c7',
   Qwen: '#4f46e5',
   'ByteDance Seed': '#0891b2',
-  'Z.ai': '#4269cf',
+  'Z.ai': '#3859ff',
 };
 
 const state = {
