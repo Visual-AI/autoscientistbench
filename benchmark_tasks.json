@@ -9,7 +9,7 @@
     "uncapped_above_100": true,
     "unresolved_task_score": 0.0,
     "denominator": 104,
-    "ceilings_synchronized_on": "2026-11-26"
+    "ceilings_synchronized_on": "2026-11-30"
   },
   "domains": [
     {
@@ -1450,7 +1450,7 @@
       "baseline": 0.444821963375559,
       "baseline_std": 0.0011079165234788803,
       "pass_threshold": 0.004981393072731334,
-      "target_ceiling": 0.44
+      "target_ceiling": 0.425
     },
     "100_xPatch": {
       "num": "100",
