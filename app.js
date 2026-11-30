@@ -46,6 +46,7 @@ const MODEL_GRADIENTS = {
   seed21turbo: ['#0891b2', '#22d3ee'],
   qwen36935: ['#7c3aed', '#c4b5fd'],
   qwen359b: ['#64748b', '#cbd5e1'],
+  glm53flash: ['#4269cf', '#7c9cf0'],
 };
 
 const MODEL_EFFORT_FALLBACK = {
@@ -60,6 +61,7 @@ const MODEL_EFFORT_FALLBACK = {
   qwen3827b: 'xhigh',
   qwen36935: 'xhigh',
   kimi31: 'high',
+  glm53flash: 'max',
 };
 
 const PROVIDER_SWATCHES = {
@@ -69,6 +71,7 @@ const PROVIDER_SWATCHES = {
   DeepSeek: '#0284c7',
   Qwen: '#4f46e5',
   'ByteDance Seed': '#0891b2',
+  'Z.ai': '#4269cf',
 };
 
 const state = {
@@ -505,15 +508,16 @@ function renderFrontierPlot(models) {
     gpt61sol: { dx: 16, dy: 14, anchor: 'start' },
     gemini4: { dx: -16, dy: -4, anchor: 'end' },
     gemini4hydrogen: { dx: 16, dy: 4, anchor: 'start' },
-    kimi31: { dx: -16, dy: -16, anchor: 'end' },
+    kimi31: { dx: -14, dy: -10, anchor: 'end' },
     qwen4max: { dx: 16, dy: 4, anchor: 'start' },
-    deepseek41: { dx: -16, dy: -4, anchor: 'end' },
-    gpt6luna: { dx: 16, dy: 14, anchor: 'start' },
-    qwen38flash: { dx: -16, dy: 4, anchor: 'end' },
+    deepseek41: { dx: 14, dy: 22, anchor: 'start' },
+    gpt6luna: { dx: 14, dy: 28, anchor: 'start' },
+    qwen38flash: { dx: -14, dy: 2, anchor: 'end' },
     qwen3827b: { dx: -16, dy: -8, anchor: 'end' },
     seed21turbo: { dx: 16, dy: 6, anchor: 'start' },
     qwen36935: { dx: 16, dy: 4, anchor: 'start' },
     qwen359b: { dx: 16, dy: -12, anchor: 'start' },
+    glm53flash: { dx: -14, dy: -14, anchor: 'end' },
   };
 
   const gridY = yTicks
@@ -546,7 +550,20 @@ function renderFrontierPlot(models) {
       const [gTop] = modelGradient(model);
       const offset = labelOffsets[model.id] || { dx: 16, dy: 4, anchor: 'start' };
       const effort = modelEffort(model);
+      // Thin leader line for labels displaced far from their point (keeps dense clusters unambiguous)
+      let leader = '';
+      if (Math.abs(offset.dy) >= 20) {
+        const tx = cx + offset.dx;
+        const ty = cy + offset.dy - 5;
+        const len = Math.hypot(tx - cx, ty - cy) || 1;
+        const sx = cx + ((tx - cx) / len) * 11;
+        const sy = cy + ((ty - cy) / len) * 11;
+        const ex = tx - ((tx - cx) / len) * 3;
+        const ey = ty - ((ty - cy) / len) * 3;
+        leader = `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${gTop}" stroke-opacity="0.55" stroke-width="1.2"/>`;
+      }
       return `<g class="frontier-point" data-model="${esc(model.id)}" data-frontier-model="${esc(model.id)}" tabindex="0" role="button" aria-label="${esc(model.name)}${effort ? ` (${esc(effort)})` : ''}: ${percentage(model.score)} score, ${model.passed} passed">
+        ${leader}
         <circle class="ring" cx="${cx}" cy="${cy}" r="10" fill="${gTop}" fill-opacity="0.16" stroke="${gTop}" stroke-width="2"/>
         <circle cx="${cx}" cy="${cy}" r="4.5" fill="${gTop}"/>
         <text x="${cx + offset.dx}" y="${cy + offset.dy}" text-anchor="${offset.anchor}" fill="#0a0e17" font-size="13.5" font-weight="600">${esc(model.name)}</text>
