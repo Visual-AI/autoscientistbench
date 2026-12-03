@@ -47,6 +47,7 @@ const MODEL_GRADIENTS = {
   qwen36935: ['#7c3aed', '#c4b5fd'],
   qwen359b: ['#64748b', '#cbd5e1'],
   glm53flash: ['#4269cf', '#7c9cf0'],
+  step5: ['#1e293b', '#64748b'],
 };
 
 const MODEL_EFFORT_FALLBACK = {
@@ -62,11 +63,13 @@ const MODEL_EFFORT_FALLBACK = {
   qwen36935: 'xhigh',
   kimi31: 'high',
   glm53flash: 'max',
+  step5: 'max',
 };
 
 const PROVIDER_SWATCHES = {
   OpenAI: '#059669',
   Google: '#4285f4',
+  StepFun: '#1e293b',
   Moonshot: '#1d4ed8',
   DeepSeek: '#0284c7',
   Qwen: '#4f46e5',
@@ -505,13 +508,14 @@ function renderFrontierPlot(models) {
 
   const labelOffsets = {
     gpt6astra: { dx: -16, dy: -14, anchor: 'end' },
-    gpt61sol: { dx: 16, dy: 14, anchor: 'start' },
+    gpt61sol: { dx: 16, dy: 12, anchor: 'start' },
     gemini4: { dx: -16, dy: -4, anchor: 'end' },
-    gemini4hydrogen: { dx: 16, dy: 4, anchor: 'start' },
+    gemini4hydrogen: { dx: 16, dy: 2, anchor: 'start' },
+    step5: { dx: 22, dy: 12, anchor: 'start' },
     kimi31: { dx: -14, dy: -10, anchor: 'end' },
-    qwen4max: { dx: 16, dy: 4, anchor: 'start' },
-    deepseek41: { dx: 14, dy: 22, anchor: 'start' },
-    gpt6luna: { dx: 14, dy: 28, anchor: 'start' },
+    qwen4max: { dx: 24, dy: 26, anchor: 'start' },
+    deepseek41: { dx: 14, dy: 44, anchor: 'start' },
+    gpt6luna: { dx: 14, dy: 52, anchor: 'start' },
     qwen38flash: { dx: -14, dy: 2, anchor: 'end' },
     qwen3827b: { dx: -16, dy: -8, anchor: 'end' },
     seed21turbo: { dx: 16, dy: 6, anchor: 'start' },

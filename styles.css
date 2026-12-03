@@ -1005,7 +1005,7 @@ select:focus-visible,
 .column-chart {
   position: relative;
   height: 406px;
-  min-width: 1020px;
+  min-width: 1080px;
   padding-left: 48px;
 }
 
@@ -1066,7 +1066,7 @@ select:focus-visible,
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
-  gap: clamp(8px, 1.1vw, 15px);
+  gap: clamp(6px, 0.9vw, 12px);
   padding: 18px 10px 0;
 }
 
