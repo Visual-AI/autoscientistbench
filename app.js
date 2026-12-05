@@ -120,6 +120,7 @@ function domainColor(domainId, fallback = '#0052ff') {
 }
 
 function modelGradient(model) {
+  if (Array.isArray(model.gradient) && model.gradient.length === 2) return model.gradient;
   return MODEL_GRADIENTS[model.id] || [model.color || '#0052ff', '#60a5fa'];
 }
 
