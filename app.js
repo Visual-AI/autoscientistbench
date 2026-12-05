@@ -47,7 +47,8 @@ const MODEL_GRADIENTS = {
   qwen36935: ['#7c3aed', '#c4b5fd'],
   qwen359b: ['#64748b', '#cbd5e1'],
   glm53flash: ['#4269cf', '#7c9cf0'],
-  step5: ['#1e293b', '#64748b'],
+  step5codex: ['#1e293b', '#475569'],
+  step5: ['#334155', '#94a3b8'],
 };
 
 const MODEL_EFFORT_FALLBACK = {
@@ -63,6 +64,7 @@ const MODEL_EFFORT_FALLBACK = {
   qwen36935: 'xhigh',
   kimi31: 'high',
   glm53flash: 'max',
+  step5codex: 'max',
   step5: 'max',
 };
 
@@ -120,6 +122,12 @@ function modelGradient(model) {
 
 function modelEffort(model) {
   return model.effort || MODEL_EFFORT_FALLBACK[model.id] || '';
+}
+
+function modelDisplayName(model) {
+  const pub = state.data ? state.data.models.filter((m) => m.publication === 'results') : [];
+  const dup = pub.filter((m) => m.name === model.name).length > 1;
+  return dup && model.harness ? `${model.name} (${model.harness})` : model.name;
 }
 
 function taskLabel(task) {
@@ -388,7 +396,7 @@ function renderAtlas() {
   if (focusModel) {
     const sum = summarize(focusModel, state.data.tasks, state.data.tasks.length);
     const effort = modelEffort(focusModel);
-    $('#atlas-headline').textContent = `${focusModel.name}${effort ? ` (${effort})` : ''}: ${percentage(sum.score)} improvement score (${sum.passed} / ${state.data.totalTasks} passed)`;
+    $('#atlas-headline').textContent = `${modelDisplayName(focusModel)}${effort ? ` (${effort})` : ''}: ${percentage(sum.score)} improvement score (${sum.passed} / ${state.data.totalTasks} passed)`;
     $('#atlas-caption').textContent =
       state.atlasMode === 'heatmap'
         ? 'Each tile displays this model\'s improvement score (%) relative to baseline (0) and target ceiling (100).'
@@ -437,7 +445,7 @@ function renderAtlas() {
       .join('');
   } else if (focusModel) {
     legend.innerHTML = `
-      <span class="legend-item"><i class="legend-swatch" style="--swatch:#059669"></i>Passed by ${esc(focusModel.name)}</span>
+      <span class="legend-item"><i class="legend-swatch" style="--swatch:#059669"></i>Passed by ${esc(modelDisplayName(focusModel))}</span>
       <span class="legend-item"><i class="legend-swatch" style="--swatch:#cbd5e1"></i>Below threshold or failed</span>
     `;
   } else {
@@ -508,14 +516,15 @@ function renderFrontierPlot(models) {
 
   const labelOffsets = {
     gpt6astra: { dx: -16, dy: -14, anchor: 'end' },
-    gpt61sol: { dx: 16, dy: 12, anchor: 'start' },
-    gemini4: { dx: -16, dy: -4, anchor: 'end' },
-    gemini4hydrogen: { dx: 16, dy: 2, anchor: 'start' },
-    step5: { dx: 22, dy: 12, anchor: 'start' },
+    gpt61sol: { dx: 44, dy: 2, anchor: 'start' },
+    gemini4: { dx: -16, dy: -6, anchor: 'end' },
+    gemini4hydrogen: { dx: 30, dy: -12, anchor: 'start' },
+    step5codex: { dx: 20, dy: 16, anchor: 'start' },
+    step5: { dx: 40, dy: 30, anchor: 'start' },
     kimi31: { dx: -14, dy: -10, anchor: 'end' },
-    qwen4max: { dx: 24, dy: 26, anchor: 'start' },
-    deepseek41: { dx: 14, dy: 44, anchor: 'start' },
-    gpt6luna: { dx: 14, dy: 52, anchor: 'start' },
+    qwen4max: { dx: 48, dy: 44, anchor: 'start' },
+    deepseek41: { dx: 14, dy: 52, anchor: 'start' },
+    gpt6luna: { dx: 14, dy: 58, anchor: 'start' },
     qwen38flash: { dx: -14, dy: 2, anchor: 'end' },
     qwen3827b: { dx: -16, dy: -8, anchor: 'end' },
     seed21turbo: { dx: 16, dy: 6, anchor: 'start' },
@@ -554,9 +563,10 @@ function renderFrontierPlot(models) {
       const [gTop] = modelGradient(model);
       const offset = labelOffsets[model.id] || { dx: 16, dy: 4, anchor: 'start' };
       const effort = modelEffort(model);
+      const displayName = modelDisplayName(model);
       // Thin leader line for labels displaced far from their point (keeps dense clusters unambiguous)
       let leader = '';
-      if (Math.abs(offset.dy) >= 20) {
+      if (Math.abs(offset.dy) >= 14 || Math.abs(offset.dx) >= 24) {
         const tx = cx + offset.dx;
         const ty = cy + offset.dy - 5;
         const len = Math.hypot(tx - cx, ty - cy) || 1;
@@ -566,11 +576,11 @@ function renderFrontierPlot(models) {
         const ey = ty - ((ty - cy) / len) * 3;
         leader = `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${gTop}" stroke-opacity="0.55" stroke-width="1.2"/>`;
       }
-      return `<g class="frontier-point" data-model="${esc(model.id)}" data-frontier-model="${esc(model.id)}" tabindex="0" role="button" aria-label="${esc(model.name)}${effort ? ` (${esc(effort)})` : ''}: ${percentage(model.score)} score, ${model.passed} passed">
+      return `<g class="frontier-point" data-model="${esc(model.id)}" data-frontier-model="${esc(model.id)}" tabindex="0" role="button" aria-label="${esc(displayName)}${effort ? ` (${esc(effort)})` : ''}: ${percentage(model.score)} score, ${model.passed} passed">
         ${leader}
         <circle class="ring" cx="${cx}" cy="${cy}" r="10" fill="${gTop}" fill-opacity="0.16" stroke="${gTop}" stroke-width="2"/>
         <circle cx="${cx}" cy="${cy}" r="4.5" fill="${gTop}"/>
-        <text x="${cx + offset.dx}" y="${cy + offset.dy}" text-anchor="${offset.anchor}" fill="#0a0e17" font-size="13.5" font-weight="600">${esc(model.name)}</text>
+        <text x="${cx + offset.dx}" y="${cy + offset.dy}" text-anchor="${offset.anchor}" fill="#0a0e17" font-size="13.5" font-weight="600">${esc(displayName)}</text>
         <text x="${cx + offset.dx}" y="${cy + offset.dy + 15}" text-anchor="${offset.anchor}" fill="#525e70" font-size="12">${percentage(model.score)} · ${model.passed}/${totalTasks}${effort ? ` · ${esc(effort)}` : ''}</text>
       </g>`;
     })
@@ -620,7 +630,7 @@ function renderDisciplineMatrix(models) {
             data-matrix-cell="${esc(model.id)}:${esc(domain.id)}"
             data-model="${esc(model.id)}"
             style="--cell-bg:${colors.bg};--cell-ink:${colors.ink}"
-            title="${esc(model.name)}${effort ? ` (${esc(effort)})` : ''} in ${esc(domain.name)}: ${percentage(mean.score)}${mean.scorePartial ? '*' : ''} mean (${mean.passed}/${domainTasks.length} passed, ${mean.scoreCoverage}/${domainTasks.length} scored)">
+            title="${esc(modelDisplayName(model))}${effort ? ` (${esc(effort)})` : ''} in ${esc(domain.name)}: ${percentage(mean.score)}${mean.scorePartial ? '*' : ''} mean (${mean.passed}/${domainTasks.length} passed, ${mean.scoreCoverage}/${domainTasks.length} scored)">
             ${percent(mean.score)}${mean.scorePartial ? '*' : ''}
           </td>`;
         })
@@ -632,7 +642,7 @@ function renderDisciplineMatrix(models) {
         <td class="matrix-model-cell">
           <button type="button" class="matrix-model-btn" data-model="${esc(model.id)}">
             ${logo(model)}
-            <span>${esc(model.name)}${effort ? ` <small style="font-weight:450;color:#6b7688">${esc(effort)}</small>` : ''}</span>
+            <span>${esc(modelDisplayName(model))}${effort ? ` <small style="font-weight:450;color:#6b7688">${esc(effort)}</small>` : ''}</span>
           </button>
         </td>
         ${cells}
@@ -1091,7 +1101,7 @@ function renderTasks() {
         const ticks = meta.spectrum
           .map(
             (item) =>
-              `<span class="spectrum-tick ${item.passed ? 'passed' : 'failed'}" title="${esc(item.model.name)}${modelEffort(item.model) ? ` (${esc(modelEffort(item.model))})` : ''}: ${item.passed ? 'Passed' : 'Did not pass'} (${percentage(item.score)})"></span>`
+              `<span class="spectrum-tick ${item.passed ? 'passed' : 'failed'}" title="${esc(modelDisplayName(item.model))}${modelEffort(item.model) ? ` (${esc(modelEffort(item.model))})` : ''}: ${item.passed ? 'Passed' : 'Did not pass'} (${percentage(item.score)})"></span>`
           )
           .join('');
         return `<button type="button" class="task-row" data-task="${esc(task.id)}" style="--d-color:${color}">
@@ -1319,7 +1329,7 @@ function showTask(id, open = true) {
             const cls = cell.passed ? 'result-pass' : 'result-fail';
             const effort = modelEffort(model);
             return `<tr>
-              <td><button type="button" class="model-name" data-model="${esc(model.id)}" style="font-size:inherit">${esc(model.name)}</button>${effort ? ` <span class="model-effort">${esc(effort)}</span>` : ''}</td>
+              <td><button type="button" class="model-name" data-model="${esc(model.id)}" style="font-size:inherit">${esc(modelDisplayName(model))}</button>${effort ? ` <span class="model-effort">${esc(effort)}</span>` : ''}</td>
               <td class="numeric">${fmt(cell.metric)}</td>
               <td class="numeric">${percentage(cell.relativeScore)}</td>
               <td class="numeric ${cls}">${statusText(cell)}</td>
@@ -1330,7 +1340,7 @@ function showTask(id, open = true) {
     </table>
 
     ${orderedModels.filter((model) => task.cells[model.id].note).map((model) =>
-      `<p class="dialog-note"><strong>${esc(model.name)}:</strong> ${esc(task.cells[model.id].note)}</p>`).join('')}
+      `<p class="dialog-note"><strong>${esc(modelDisplayName(model))}:</strong> ${esc(task.cells[model.id].note)}</p>`).join('')}
 
     <p class="dialog-note">
       Formula: (xi - baseline) / (target_ceiling - baseline) × 100%. Target ceilings synchronized ${esc(referenceImportDate())}. ${state.data.metric.clipNegative ? 'Negative task scores are clipped to 0.' : 'Negative task scores are retained.'} Scores above 100% are uncapped.
@@ -1371,7 +1381,7 @@ function renderAll() {
   $('#atlas-model').innerHTML = `<option value="all">All models (improvement score)</option>${results
     .map((m) => {
       const effort = modelEffort(m);
-      return `<option value="${esc(m.id)}">${esc(m.name)}${effort ? ` · ${esc(effort)}` : ''} (${percentage(m.score)})</option>`;
+      return `<option value="${esc(m.id)}">${esc(modelDisplayName(m))}${effort ? ` · ${esc(effort)}` : ''} (${percentage(m.score)})</option>`;
     })
     .join('')}`;
   $('#atlas-model').value = state.atlasModel;
@@ -1660,9 +1670,9 @@ document.addEventListener('pointerover', (event) => {
         <div><span>Mean improvement</span><strong>${percentage(info.meanScore)}</strong></div>
         ${
           focusModel
-            ? `<div><span>${esc(focusModel.name)}</span><strong>${percentage(focusCell.relativeScore)}</strong></div>
+            ? `<div><span>${esc(modelDisplayName(focusModel))}</span><strong>${percentage(focusCell.relativeScore)}</strong></div>
                <div><span>Verdict</span><strong>${focusCell.passed ? 'Passed' : 'Did not pass'}</strong></div>`
-            : `<div><span>Top model</span><strong>${info.bestModel ? esc(info.bestModel.name) : '-'}</strong></div>
+            : `<div><span>Top model</span><strong>${info.bestModel ? esc(modelDisplayName(info.bestModel)) : '-'}</strong></div>
                <div><span>Best improvement</span><strong>${percentage(info.bestScore)}</strong></div>`
         }
       </div>
