@@ -723,7 +723,6 @@ function renderChart(models) {
           `<div class="grid-line ${value === 0 ? 'zero-line' : ''}" style="bottom:${((value - scale.min) / scale.range) * 100}%"><span>${fmt(value)}</span></div>`
       )
       .join('');
-    const refLine = `<div class="reference-line" style="bottom:${((100 - scale.min) / scale.range) * 100}%"><span>Target ceiling 100%</span></div>`;
     const bars = valid
       .map((model) => {
         const geom = scoreGeometry(model.score, scale);
@@ -744,17 +743,16 @@ function renderChart(models) {
         </button>`;
       })
       .join('');
-    chart.innerHTML = `<div class="column-chart"><div class="chart-grid" aria-hidden="true">${grid}${refLine}</div><div class="chart-bars">${bars}</div></div>`;
+    chart.innerHTML = `<div class="column-chart"><div class="chart-grid" aria-hidden="true">${grid}</div><div class="chart-bars">${bars}</div></div>`;
   } else {
-    const refPct = ((100 - scale.min) / scale.range) * 100;
     chart.innerHTML = `<div class="row-chart">${valid
       .map((model) => {
         const geom = scoreGeometry(model.score, scale);
         const [gradTop, gradBottom] = modelGradient(model);
         const effort = modelEffort(model);
-        return `<button type="button" class="row-bar" data-model="${esc(model.id)}" style="--grad-top:${gradTop};--grad-bottom:${gradBottom};--start:${geom.start}%;--width:${geom.size}%;--ref:${refPct}%">
+        return `<button type="button" class="row-bar" data-model="${esc(model.id)}" style="--grad-top:${gradTop};--grad-bottom:${gradBottom};--start:${geom.start}%;--width:${geom.size}%">
           <span class="row-bar-label">${logo(model)}<span class="row-bar-text"><span>${esc(model.name)}${effort ? ` <small class="row-bar-effort">${esc(effort)}</small>` : ''}</span>${model.harness ? `<small class="row-bar-harness">${esc(model.harness)}</small>` : ''}</span></span>
-          <span class="row-track"><i></i><span class="row-ref-mark"></span></span>
+          <span class="row-track"><i></i></span>
           <span class="row-bar-stats"><strong>${percentage(model.score)}${model.scorePartial ? '*' : ''}</strong><span>${model.passed}/${total}</span></span>
         </button>`;
       })
