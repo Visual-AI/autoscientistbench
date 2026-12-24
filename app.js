@@ -33,6 +33,7 @@ const DOMAIN_PALETTE = {
 };
 
 const MODEL_GRADIENTS = {
+  gpt63astra: ['#065f46', '#10b981'],
   gpt6astra: ['#047857', '#10b981'],
   gpt61sol: ['#059669', '#34d399'],
   gemini4: ['#3b82f6', '#a855f7'],
@@ -53,6 +54,7 @@ const MODEL_GRADIENTS = {
 };
 
 const MODEL_EFFORT_FALLBACK = {
+  gpt63astra: 'xhigh',
   gpt6astra: 'xhigh',
   gpt61sol: 'xhigh',
   gemini4: 'xhigh',
@@ -518,6 +520,7 @@ function renderFrontierPlot(models) {
   const xTicks = Array.from({ length: xTickCount + 1 }, (_, i) => Math.round((totalTasks * i) / xTickCount));
 
   const labelOffsets = {
+    gpt63astra: { dx: -16, dy: -10, anchor: 'end' },
     gpt6astra: { dx: -16, dy: -14, anchor: 'end' },
     gpt61sol: { dx: 44, dy: 2, anchor: 'start' },
     gemini4: { dx: -16, dy: -10, anchor: 'end' },

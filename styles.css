@@ -1005,7 +1005,7 @@ select:focus-visible,
 .column-chart {
   position: relative;
   height: 406px;
-  min-width: 1160px;
+  min-width: 1220px;
   padding-left: 48px;
 }
 
@@ -1099,7 +1099,7 @@ select:focus-visible,
   bottom: var(--bottom);
   height: var(--height);
   width: 100%;
-  max-width: 58px;
+  max-width: 54px;
   border-radius: 7px 7px 2px 2px;
   background: linear-gradient(180deg, var(--grad-top) 0%, var(--grad-bottom) 100%);
   transition: height 320ms var(--ease), transform 180ms var(--ease), box-shadow 180ms var(--ease);
