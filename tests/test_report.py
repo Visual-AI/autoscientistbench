@@ -45,6 +45,9 @@ class LeaderboardReportTests(unittest.TestCase):
             runs_dir = td / "runs"
 
             # Run 1: 001_InertialGenome using real bench_run run.json dict schema (harness.describe() + requested_model)
+            catalog = json.loads((Path(__file__).resolve().parent.parent / "benchmark_tasks.json").read_text())
+            t1 = catalog["tasks_meta"]["001_InertialGenome"]
+            t1_mid = 0.5 * (t1["baseline"] + t1["target_ceiling"])
             r1 = runs_dir / "r1"
             r1.mkdir(parents=True)
             (r1 / "run.json").write_text(json.dumps({
@@ -56,7 +59,7 @@ class LeaderboardReportTests(unittest.TestCase):
             }))
             (r1 / "result.json").write_text(json.dumps({
                 "status": "scored", "pass": True, "gain": 0.07,
-                "candidate": {"test": {"mean": 0.877382058137856}},
+                "candidate": {"test": {"mean": t1_mid}},
             }))
 
             # Run 2: 004_GradNormSmooth using --set model override in harness dict (requested_model=None)

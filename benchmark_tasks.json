@@ -9,7 +9,7 @@
     "uncapped_above_100": true,
     "unresolved_task_score": 0.0,
     "denominator": 104,
-    "ceilings_synchronized_on": "2026-11-30"
+    "ceilings_synchronized_on": "2026-12-24"
   },
   "domains": [
     {
@@ -176,7 +176,7 @@
       "baseline": 0.8147641162757119,
       "baseline_std": 0.004355606232696017,
       "pass_threshold": 0.010691698727738527,
-      "target_ceiling": 0.94
+      "target_ceiling": 0.965
     },
     "002_CLEAR": {
       "num": "002",
@@ -189,7 +189,7 @@
       "baseline": 0.19190962374203302,
       "baseline_std": 0.001432956163534667,
       "pass_threshold": 0.014933656119933433,
-      "target_ceiling": 0.1
+      "target_ceiling": 0.083
     },
     "003_OnlineCP": {
       "num": "003",
@@ -202,7 +202,7 @@
       "baseline": 4.932262738524463,
       "baseline_std": 0.0,
       "pass_threshold": 0.001,
-      "target_ceiling": 4.4
+      "target_ceiling": 2.08
     },
     "004_GradNormSmooth": {
       "num": "004",
@@ -280,7 +280,7 @@
       "baseline": 269.5,
       "baseline_std": 0.0,
       "pass_threshold": 0.02,
-      "target_ceiling": 100.0
+      "target_ceiling": 40.0
     },
     "010_Platonic-fMRI": {
       "num": "010",
@@ -293,7 +293,7 @@
       "baseline": 0.8002696873413191,
       "baseline_std": 0.0003258620947947058,
       "pass_threshold": 0.004,
-      "target_ceiling": 0.93
+      "target_ceiling": 0.98
     },
     "011_Tera-GP": {
       "num": "011",
@@ -332,7 +332,7 @@
       "baseline": 0.47407382178615426,
       "baseline_std": 0.0006645475235906,
       "pass_threshold": 0.01,
-      "target_ceiling": 0.38
+      "target_ceiling": 0.33
     },
     "014_SNooPy": {
       "num": "014",
@@ -410,7 +410,7 @@
       "baseline": 85.0746,
       "baseline_std": 0.0,
       "pass_threshold": 0.005,
-      "target_ceiling": 96.0
+      "target_ceiling": 98.0
     },
     "020_ALPINE": {
       "num": "020",
@@ -488,7 +488,7 @@
       "baseline": 0.41498593340033324,
       "baseline_std": 0.000770844095022299,
       "pass_threshold": 0.005,
-      "target_ceiling": 0.36
+      "target_ceiling": 0.3
     },
     "026_ChemSpaceViz": {
       "num": "026",
@@ -527,7 +527,7 @@
       "baseline": 0.03945848950980257,
       "baseline_std": 0.0,
       "pass_threshold": 0.001,
-      "target_ceiling": 0.03
+      "target_ceiling": 0.021
     },
     "029_DOCKMIND": {
       "num": "029",
@@ -566,7 +566,7 @@
       "baseline": 0.2780038833970645,
       "baseline_std": 0.0,
       "pass_threshold": 0.001,
-      "target_ceiling": 1.8
+      "target_ceiling": 2.2
     },
     "032_CILR-TS": {
       "num": "032",
@@ -800,7 +800,7 @@
       "baseline": 0.43,
       "baseline_std": 0.0035355339059326882,
       "pass_threshold": 0.01644434374852413,
-      "target_ceiling": 0.8
+      "target_ceiling": 1.0
     },
     "050_Lasso-FDR": {
       "num": "050",
@@ -826,7 +826,7 @@
       "baseline": 0.026480020624920633,
       "baseline_std": 0.0009228803384007467,
       "pass_threshold": 0.06970389875997408,
-      "target_ceiling": 0.01
+      "target_ceiling": 0.003
     },
     "052_AnisoBivFunc": {
       "num": "052",
@@ -852,7 +852,7 @@
       "baseline": 0.8615187261901832,
       "baseline_std": 0.0006709691715106434,
       "pass_threshold": 0.005,
-      "target_ceiling": 0.95
+      "target_ceiling": 0.965
     },
     "054_StirlingGamma": {
       "num": "054",
@@ -904,7 +904,7 @@
       "baseline": 0.8031428266659656,
       "baseline_std": 0.006542369768853006,
       "pass_threshold": 0.016291921067170378,
-      "target_ceiling": 0.87
+      "target_ceiling": 1.0
     },
     "058_AnytimeMC": {
       "num": "058",
@@ -995,7 +995,7 @@
       "baseline": 45.359027872460814,
       "baseline_std": 0.0,
       "pass_threshold": 0.001,
-      "target_ceiling": 75.0
+      "target_ceiling": 79.0
     },
     "065_BMVL": {
       "num": "065",
@@ -1008,7 +1008,7 @@
       "baseline": 88.8404,
       "baseline_std": 0.0,
       "pass_threshold": 0.005,
-      "target_ceiling": 91.0
+      "target_ceiling": 96.0
     },
     "066_KFNSP": {
       "num": "066",
@@ -1060,7 +1060,7 @@
       "baseline": 0.7499375138107126,
       "baseline_std": 0.0,
       "pass_threshold": 0.005,
-      "target_ceiling": 0.77
+      "target_ceiling": 0.78
     },
     "070_CtrlConsist": {
       "num": "070",
@@ -1125,7 +1125,7 @@
       "baseline": 0.4679933665008292,
       "baseline_std": 0.023495138638042895,
       "pass_threshold": 0.10040799857363476,
-      "target_ceiling": 0.95
+      "target_ceiling": 1.0
     },
     "075_DISSOLVR": {
       "num": "075",
@@ -1138,7 +1138,7 @@
       "baseline": 0.8581375773366918,
       "baseline_std": 0.0006757750404438409,
       "pass_threshold": 0.005,
-      "target_ceiling": 0.815
+      "target_ceiling": 0.81
     },
     "076_CauchyNet": {
       "num": "076",
@@ -1177,7 +1177,7 @@
       "baseline": 87.25160256410258,
       "baseline_std": 0.03267128691967604,
       "pass_threshold": 0.003,
-      "target_ceiling": 92.0
+      "target_ceiling": 94.5
     },
     "079_LTARC": {
       "num": "079",
@@ -1229,7 +1229,7 @@
       "baseline": 78.04211824830382,
       "baseline_std": 0.252010743608695,
       "pass_threshold": 0.012,
-      "target_ceiling": 85.0
+      "target_ceiling": 88.5
     },
     "083_TT-Sparse": {
       "num": "083",
@@ -1242,7 +1242,7 @@
       "baseline": 0.8044811753902663,
       "baseline_std": 0.0023536483884079333,
       "pass_threshold": 0.005851344842882475,
-      "target_ceiling": 0.86
+      "target_ceiling": 0.88
     },
     "084_BRIDGE": {
       "num": "084",
@@ -1268,7 +1268,7 @@
       "baseline": 0.6545,
       "baseline_std": 0.0,
       "pass_threshold": 0.05,
-      "target_ceiling": 0.87
+      "target_ceiling": 1.0
     },
     "086_OptRobustPaging": {
       "num": "086",
@@ -1294,7 +1294,7 @@
       "baseline": 0.5557069712964993,
       "baseline_std": 0.0,
       "pass_threshold": 0.25,
-      "target_ceiling": 1.1
+      "target_ceiling": 1.15
     },
     "088_DistTransformers": {
       "num": "088",
@@ -1320,7 +1320,7 @@
       "baseline": 0.8370117707974363,
       "baseline_std": 0.0038807648613895227,
       "pass_threshold": 0.011,
-      "target_ceiling": 0.88
+      "target_ceiling": 0.9
     },
     "090_CLMCP": {
       "num": "090",
@@ -1359,7 +1359,7 @@
       "baseline": 0.5123989630866214,
       "baseline_std": 0.0049054280577557185,
       "pass_threshold": 0.025,
-      "target_ceiling": 0.95
+      "target_ceiling": 1.0
     },
     "093_FedQueue": {
       "num": "093",
@@ -1398,7 +1398,7 @@
       "baseline": 54488.73390524325,
       "baseline_std": 921.0857291431946,
       "pass_threshold": 0.03380829992287862,
-      "target_ceiling": 34400.0
+      "target_ceiling": 32500.0
     },
     "096_RobustDueling": {
       "num": "096",
@@ -1437,7 +1437,7 @@
       "baseline": 0.32885292395276605,
       "baseline_std": 0.0,
       "pass_threshold": 0.005,
-      "target_ceiling": 0.12
+      "target_ceiling": 0.075
     },
     "099_CALF": {
       "num": "099",
@@ -1450,7 +1450,7 @@
       "baseline": 0.444821963375559,
       "baseline_std": 0.0011079165234788803,
       "pass_threshold": 0.004981393072731334,
-      "target_ceiling": 0.425
+      "target_ceiling": 0.375
     },
     "100_xPatch": {
       "num": "100",
@@ -1463,7 +1463,7 @@
       "baseline": 0.4368733922706763,
       "baseline_std": 0.0023884523976241165,
       "pass_threshold": 0.010934300142244821,
-      "target_ceiling": 0.4
+      "target_ceiling": 0.3
     },
     "101_PIR": {
       "num": "101",
@@ -1476,7 +1476,7 @@
       "baseline": 0.4535186365246773,
       "baseline_std": 0.0022207732311534238,
       "pass_threshold": 0.009793525788361224,
-      "target_ceiling": 0.42
+      "target_ceiling": 0.31
     },
     "102_KAN-AD": {
       "num": "102",
@@ -1489,7 +1489,7 @@
       "baseline": 0.7815861819215136,
       "baseline_std": 0.0006737778723864674,
       "pass_threshold": 0.002,
-      "target_ceiling": 0.84
+      "target_ceiling": 1.0
     },
     "103_CertUnlearn": {
       "num": "103",
@@ -1502,7 +1502,7 @@
       "baseline": 23.489164743218325,
       "baseline_std": 0.3730885637294898,
       "pass_threshold": 0.18,
-      "target_ceiling": 6.5
+      "target_ceiling": 1.0
     },
     "104_M3SVM": {
       "num": "104",
