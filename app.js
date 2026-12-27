@@ -40,6 +40,7 @@ const MODEL_GRADIENTS = {
   gemini4hydrogen: ['#2563eb', '#38bdf8'],
   kimi31: ['#1d4ed8', '#60a5fa'],
   qwen4max: ['#4338ca', '#7c3aed'],
+  deepseek411214: ['#3b5bfa', '#60a5fa'],
   deepseek41: ['#0284c7', '#38bdf8'],
   gpt6luna: ['#0d9488', '#5eead4'],
   qwen38flash: ['#4f46e5', '#818cf8'],
@@ -51,6 +52,7 @@ const MODEL_GRADIENTS = {
   step5codex: ['#1e293b', '#475569'],
   step5: ['#334155', '#94a3b8'],
   minimaxm4: ['#e2167e', '#fe603c'],
+  mistral5flash: ['#ea580c', '#fb923c'],
 };
 
 const MODEL_EFFORT_FALLBACK = {
@@ -61,6 +63,7 @@ const MODEL_EFFORT_FALLBACK = {
   gemini4hydrogen: 'high',
   qwen4max: 'high',
   gpt6luna: 'xhigh',
+  deepseek411214: 'max',
   deepseek41: 'max',
   qwen38flash: 'xhigh',
   qwen3827b: 'xhigh',
@@ -69,6 +72,7 @@ const MODEL_EFFORT_FALLBACK = {
   step5codex: 'max',
   step5: 'max',
   minimaxm4: 'max',
+  mistral5flash: 'max',
 };
 
 const PROVIDER_SWATCHES = {
@@ -76,6 +80,7 @@ const PROVIDER_SWATCHES = {
   Google: '#4285f4',
   StepFun: '#1e293b',
   MiniMax: '#e2167e',
+  'Mistral AI': '#fa500f',
   Moonshot: '#1d4ed8',
   DeepSeek: '#0284c7',
   Qwen: '#4f46e5',
@@ -520,24 +525,26 @@ function renderFrontierPlot(models) {
   const xTicks = Array.from({ length: xTickCount + 1 }, (_, i) => Math.round((totalTasks * i) / xTickCount));
 
   const labelOffsets = {
-    gpt63astra: { dx: -16, dy: -10, anchor: 'end' },
-    gpt6astra: { dx: -16, dy: -14, anchor: 'end' },
-    gpt61sol: { dx: 44, dy: 2, anchor: 'start' },
-    gemini4: { dx: -16, dy: -10, anchor: 'end' },
-    gemini4hydrogen: { dx: 30, dy: -12, anchor: 'start' },
-    step5codex: { dx: 20, dy: 16, anchor: 'start' },
-    minimaxm4: { dx: -12, dy: -7, anchor: 'end' },
-    step5: { dx: 40, dy: 30, anchor: 'start' },
-    kimi31: { dx: -22, dy: -11, anchor: 'end' },
-    qwen4max: { dx: 48, dy: 44, anchor: 'start' },
-    deepseek41: { dx: 14, dy: 52, anchor: 'start' },
-    gpt6luna: { dx: 14, dy: 58, anchor: 'start' },
-    qwen38flash: { dx: -14, dy: 2, anchor: 'end' },
-    qwen3827b: { dx: -16, dy: -8, anchor: 'end' },
-    seed21turbo: { dx: 16, dy: 6, anchor: 'start' },
+    gpt63astra: { dx: -18, dy: -10, anchor: 'end' },
+    gpt6astra: { dx: -18, dy: -32, anchor: 'end' },
+    gpt61sol: { dx: 44, dy: -22, anchor: 'start' },
+    gemini4: { dx: -44, dy: -62, anchor: 'end' },
+    deepseek411214: { dx: -116, dy: -114, anchor: 'end' },
+    gemini4hydrogen: { dx: 84, dy: -12, anchor: 'start' },
+    step5codex: { dx: 74, dy: 28, anchor: 'start' },
+    mistral5flash: { dx: -206, dy: -56, anchor: 'end' },
+    minimaxm4: { dx: -84, dy: -38, anchor: 'end' },
+    step5: { dx: 94, dy: 56, anchor: 'start' },
+    kimi31: { dx: -138, dy: -108, anchor: 'end' },
+    qwen4max: { dx: 104, dy: 81, anchor: 'start' },
+    deepseek41: { dx: 36, dy: 40, anchor: 'start' },
+    glm53flash: { dx: -118, dy: -52, anchor: 'end' },
+    gpt6luna: { dx: 74, dy: 60, anchor: 'start' },
+    qwen38flash: { dx: -42, dy: -20, anchor: 'end' },
+    qwen3827b: { dx: -16, dy: -10, anchor: 'end' },
+    seed21turbo: { dx: 16, dy: 16, anchor: 'start' },
     qwen36935: { dx: 16, dy: 4, anchor: 'start' },
     qwen359b: { dx: 16, dy: -12, anchor: 'start' },
-    glm53flash: { dx: -16, dy: -12, anchor: 'end' },
   };
 
   const gridY = yTicks
