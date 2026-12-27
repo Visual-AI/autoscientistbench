@@ -53,6 +53,7 @@ const MODEL_GRADIENTS = {
   step5: ['#334155', '#94a3b8'],
   minimaxm4: ['#e2167e', '#fe603c'],
   mistral5flash: ['#ea580c', '#fb923c'],
+  mimo26flash: ['#f56600', '#fbbf24'],
 };
 
 const MODEL_EFFORT_FALLBACK = {
@@ -73,6 +74,7 @@ const MODEL_EFFORT_FALLBACK = {
   step5: 'max',
   minimaxm4: 'max',
   mistral5flash: 'max',
+  mimo26flash: 'high',
 };
 
 const PROVIDER_SWATCHES = {
@@ -84,6 +86,7 @@ const PROVIDER_SWATCHES = {
   Moonshot: '#1d4ed8',
   DeepSeek: '#0284c7',
   Qwen: '#4f46e5',
+  Xiaomi: '#ff6900',
   'ByteDance Seed': '#0891b2',
   'Z.ai': '#4269cf',
 };
@@ -541,6 +544,7 @@ function renderFrontierPlot(models) {
     glm53flash: { dx: -118, dy: -52, anchor: 'end' },
     gpt6luna: { dx: 74, dy: 60, anchor: 'start' },
     qwen38flash: { dx: -42, dy: -20, anchor: 'end' },
+    mimo26flash: { dx: -195, dy: -52, anchor: 'end' },
     qwen3827b: { dx: -16, dy: -10, anchor: 'end' },
     seed21turbo: { dx: 16, dy: 16, anchor: 'start' },
     qwen36935: { dx: 16, dy: 4, anchor: 'start' },
