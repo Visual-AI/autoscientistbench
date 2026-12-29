@@ -54,6 +54,9 @@ const MODEL_GRADIENTS = {
   minimaxm4: ['#e2167e', '#fe603c'],
   mistral5flash: ['#ea580c', '#fb923c'],
   mimo26flash: ['#f56600', '#fbbf24'],
+  hy41flash: ['#0055e9', '#00bcff'],
+  ling33flash: ['#144dff', '#60a5fa'],
+  inkling2small: ['#31373d', '#64748b'],
 };
 
 const MODEL_EFFORT_FALLBACK = {
@@ -75,6 +78,9 @@ const MODEL_EFFORT_FALLBACK = {
   minimaxm4: 'max',
   mistral5flash: 'max',
   mimo26flash: 'high',
+  hy41flash: 'high',
+  ling33flash: 'max',
+  inkling2small: 'max',
 };
 
 const PROVIDER_SWATCHES = {
@@ -87,6 +93,9 @@ const PROVIDER_SWATCHES = {
   DeepSeek: '#0284c7',
   Qwen: '#4f46e5',
   Xiaomi: '#ff6900',
+  Tencent: '#0055e9',
+  InclusionAI: '#144dff',
+  'Thinking Machines': '#31373d',
   'ByteDance Seed': '#0891b2',
   'Z.ai': '#4269cf',
 };
@@ -530,19 +539,22 @@ function renderFrontierPlot(models) {
   const labelOffsets = {
     gpt63astra: { dx: -18, dy: -10, anchor: 'end' },
     gpt6astra: { dx: -18, dy: -32, anchor: 'end' },
-    gpt61sol: { dx: 44, dy: -22, anchor: 'start' },
+    gpt61sol: { dx: 49, dy: -38, anchor: 'start' },
     gemini4: { dx: -44, dy: -62, anchor: 'end' },
     deepseek411214: { dx: -116, dy: -114, anchor: 'end' },
-    gemini4hydrogen: { dx: 84, dy: -12, anchor: 'start' },
-    step5codex: { dx: 74, dy: 28, anchor: 'start' },
+    hy41flash: { dx: 78, dy: -34, anchor: 'start' },
+    gemini4hydrogen: { dx: 98, dy: -1, anchor: 'start' },
+    step5codex: { dx: 88, dy: 34, anchor: 'start' },
     mistral5flash: { dx: -206, dy: -56, anchor: 'end' },
     minimaxm4: { dx: -84, dy: -38, anchor: 'end' },
-    step5: { dx: 94, dy: 56, anchor: 'start' },
+    step5: { dx: 108, dy: 55, anchor: 'start' },
     kimi31: { dx: -138, dy: -108, anchor: 'end' },
-    qwen4max: { dx: 104, dy: 81, anchor: 'start' },
-    deepseek41: { dx: 36, dy: 40, anchor: 'start' },
+    qwen4max: { dx: 118, dy: 74, anchor: 'start' },
+    ling33flash: { dx: 18, dy: 42, anchor: 'start' },
+    deepseek41: { dx: 76, dy: 75, anchor: 'start' },
+    inkling2small: { dx: -90, dy: 42, anchor: 'start' },
     glm53flash: { dx: -118, dy: -52, anchor: 'end' },
-    gpt6luna: { dx: 74, dy: 60, anchor: 'start' },
+    gpt6luna: { dx: -38, dy: 69, anchor: 'start' },
     qwen38flash: { dx: -42, dy: -20, anchor: 'end' },
     mimo26flash: { dx: -195, dy: -52, anchor: 'end' },
     qwen3827b: { dx: -16, dy: -10, anchor: 'end' },
